@@ -9,6 +9,8 @@
 
 גרסה 0.8.0 של Basalt אינה טוענת את הקובץ אוטומטית. שמרו את הסקריפט באותה תיקייה והריצו רק את הפקודה המתאימה למודל עם Python 3.11 ומעלה.
 
+[Qwen4 **+13.4%** · Flash **+29.2%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
+
 [apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
 
 **Qwen4**

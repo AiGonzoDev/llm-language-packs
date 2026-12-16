@@ -9,6 +9,8 @@
 
 Basalt 0.8.0은 파일을 자동으로 불러오지 않습니다. 스크립트를 같은 폴더에 저장한 뒤 Python 3.11 이상에서 해당 모델의 명령만 실행하세요.
 
+[Qwen4 **+10.7%** · Flash **+0.2%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
+
 [apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
 
 **Qwen4**

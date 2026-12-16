@@ -9,6 +9,8 @@
 
 لا يحمّل Basalt 0.8.0 الملف تلقائيًا. احفظ السكربت في المجلد نفسه ونفّذ أمر نموذجك فقط باستخدام Python 3.11 أو أحدث.
 
+[Qwen4 **+15.7%** · Flash **+39.0%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
+
 [apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
 
 **Qwen4**

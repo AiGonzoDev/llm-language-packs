@@ -9,6 +9,8 @@
 
 Basalt 0.8.0 इस फ़ाइल को अपने आप लोड नहीं करता। स्क्रिप्ट उसी फ़ोल्डर में रखें और Python 3.11 या नए संस्करण से केवल अपने मॉडल का कमांड चलाएँ।
 
+[Qwen4 **+25.9%** · Flash **+44.0%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
+
 [apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
 
 **Qwen4**

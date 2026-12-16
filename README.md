@@ -1,24 +1,26 @@
-# Generate Russian text up to 39% faster in Basalt
+# Faster generation in your language with Basalt
 
-**Give the drafter more of the tokens your language uses.** In our Russian tests, Flash-Next went from **183 to 250 tokens/s** with adaptive expert placement (+36.5%). With fixed placement, it went from **86 to 120 tokens/s** (+39.2%). Qwen4 gained **12.3%**. English stayed within 1%.
+**Up to 44% faster decoding** in our nine-language test. Hindi on Flash-Next went from **76 to 110 tokens/s**. Russian gained **34% on Flash** and **13% on Qwen4**. All 72 preset replies matched both baseline runs.
 
-These are short generation tests on one RTX 5090 at 425 W. Speed depends on the model, language and task. [See the measurements and output checks](BENCHMARKS.md).
+Pick a small file that puts more of your language’s tokens on the drafter’s shortlist. The target model still checks its predictions.
+
+The table shows decode gains across four short tasks on one RTX 5090 at 425 W. Flash used fixed expert placement. Its Korean, Japanese and Chinese results were close to flat. [Results by task and end-to-end speed](BENCHMARKS.md) · [Test your setup](TESTING.md)
 
 ## 1. Download one file for your model
 
 Click your language for instructions. Save the `.bin` beside your **original** model. Each file is under 500 KB.
 
-| Language | Qwen4-35B-A3B NVFP4 | Qwen3.8 Flash-Next IQ3_S |
-| --- | --- | --- |
-| [Русский](docs/ru.md) | [qwen4-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-cyrillic.bin) | [flash-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-cyrillic.bin) |
-| [العربية](docs/ar.md) | [qwen4-arabic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-arabic.bin) | [flash-arabic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-arabic.bin) |
-| [Ελληνικά](docs/el.md) | [qwen4-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-greek.bin) | [flash-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-greek.bin) |
-| [עברית](docs/he.md) | [qwen4-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hebrew.bin) | [flash-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hebrew.bin) |
-| [हिन्दी](docs/hi.md) | [qwen4-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-devanagari.bin) | [flash-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-devanagari.bin) |
-| [ไทย](docs/th.md) | [qwen4-thai.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-thai.bin) | [flash-thai.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-thai.bin) |
-| [한국어](docs/ko.md) | [qwen4-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hangul.bin) | [flash-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hangul.bin) |
-| [日本語](docs/ja.md) | [qwen4-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-japanese.bin) | [flash-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-japanese.bin) |
-| [简体中文](docs/zh.md) | [qwen4-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-han.bin) | [flash-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-han.bin) |
+| Language | Qwen4-35B-A3B NVFP4 | Gain | Qwen3.8 Flash-Next IQ3_S | Gain |
+| --- | --- | ---: | --- | ---: |
+| [Русский](docs/ru.md) | [qwen4-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-cyrillic.bin) | +13.0% | [flash-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-cyrillic.bin) | +33.9% |
+| [العربية](docs/ar.md) | [qwen4-arabic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-arabic.bin) | +15.7% | [flash-arabic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-arabic.bin) | +39.0% |
+| [Ελληνικά](docs/el.md) | [qwen4-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-greek.bin) | +16.7% | [flash-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-greek.bin) | +32.4% |
+| [עברית](docs/he.md) | [qwen4-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hebrew.bin) | +13.4% | [flash-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hebrew.bin) | +29.2% |
+| [हिन्दी](docs/hi.md) | [qwen4-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-devanagari.bin) | +25.9% | [flash-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-devanagari.bin) | +44.0% |
+| [ไทย](docs/th.md) | [qwen4-thai.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-thai.bin) | +12.5% | [flash-thai.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-thai.bin) | +22.4% |
+| [한국어](docs/ko.md) | [qwen4-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hangul.bin) | +10.7% | [flash-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hangul.bin) | +0.2% |
+| [日本語](docs/ja.md) | [qwen4-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-japanese.bin) | +14.2% | [flash-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-japanese.bin) | +1.0% |
+| [简体中文](docs/zh.md) | [qwen4-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-han.bin) | +21.9% | [flash-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-han.bin) | +1.6% |
 
 ## 2. Activate it
 

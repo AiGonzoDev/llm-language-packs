@@ -37,3 +37,7 @@ python3 decode.py before.jsonl after.jsonl > results.csv
 The parser checks request and completion counts. It reports engine decode speed and draft acceptance. Divide total tokens by the sum of `tokens / decode_tok_s` for each condition. Keep different languages separate. Compare the same style, language, prompt hash and token cap. Both the order and the hashes matter.
 
 For a reproducible report include the exact model and list hashes, engine version, device, power limit, expert placement, KV settings, speculative window and number of repeats. Share synthetic prompt IDs and timings only after checking for local identifiers.
+
+## Recalculate the published tables
+
+Run `python3 report.py multilingual.csv` in the repository. To collect an equivalent file, use `all` for the first and last baseline per model, and the matching language code once for each preset in suite order. Use filenames such as `qwen4-A1.jsonl`, `qwen4-ru.jsonl`, `qwen4-A2.jsonl` and the same pattern with `flash-`. Keep the model alias unchanged. Merge all 22 runs with `decode.py` and supply the resulting CSV path to `report.py`. Use a separate output directory to keep the published records intact.

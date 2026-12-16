@@ -2,12 +2,14 @@
 
 # Как ускорить генерацию на русском
 
-Скачайте файл для своей модели и положите его рядом с оригиналом. В тесте на русском Qwen4 ускорилась на 12,3%, Flash — на 36,5% при адаптивном размещении экспертов и на 39,2% при фиксированном.
+Скачайте файл для своей модели и положите его рядом с оригиналом. На четырёх коротких заданиях скорость генерации выросла на 13% у Qwen4 и на 33,9% у Flash с фиксированным размещением экспертов. Все ответы совпали с оригиналом.
 
 - Qwen4-35B-A3B NVFP4 — [qwen4-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-cyrillic.bin)
 - Qwen3.8 Flash-Next IQ3_S — [flash-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-cyrillic.bin)
 
 В Basalt 0.8.0 простого копирования файла недостаточно. Сохраните рядом скрипт и выполните одну команду для своей модели. Понадобится Python 3.11 или новее.
+
+[Qwen4 **+13.0%** · Flash **+33.9%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
 
 [apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
 

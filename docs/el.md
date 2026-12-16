@@ -9,6 +9,8 @@
 
 Το Basalt 0.8.0 δεν φορτώνει το αρχείο αυτόματα. Αποθηκεύστε το πρόγραμμα στον ίδιο φάκελο και εκτελέστε μόνο την εντολή του μοντέλου σας με Python 3.11 ή νεότερη.
 
+[Qwen4 **+16.7%** · Flash **+32.4%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
+
 [apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
 
 **Qwen4**
