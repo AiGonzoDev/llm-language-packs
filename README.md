@@ -1,74 +1,45 @@
-# Basalt Draft Vocab
+# Generate Russian text up to 39% faster in Basalt
 
-Build a multilingual draft token list for **Qwen4-35B-A3B** or **Qwen3.8 Flash-Next** from the exact Basalt pack you use. Pick writing systems, supply local UTF-8 examples, or combine both. Generation runs offline on the CPU. No GPU or training is required to build the list.
+**Give the drafter more of the tokens your language uses.** In our Russian tests, Flash-Next went from **183 to 250 tokens/s** with adaptive expert placement (+36.5%). With fixed placement, it went from **86 to 120 tokens/s** (+39.2%). Qwen4 gained **12.3%**. English stayed within 1%.
 
-This is an independent companion to [Basalt #2920](https://github.com/jesdga95/basalt/issues/2920). It uses Basalt's own tokenizer and model reader. No weights, model outputs or sample corpora are distributed.
+These are short generation tests on one RTX 5090 at 425 W. Speed depends on the model, language and task. [See the measurements and output checks](BENCHMARKS.md).
 
-## Choose an output
+## 1. Download one file for your model
 
-| Your engine | Output | Disk requirement |
+Click your language for instructions. Save the `.bin` beside your **original** model. Each file is under 500 KB.
+
+| Language | Qwen4-35B-A3B NVFP4 | Qwen3.8 Flash-Next IQ3_S |
 | --- | --- | --- |
-| Stock Basalt 0.8.0 with Qwen | Use `--pack-copy` to create a separate single-file pack | Space for a second model and filesystem overhead |
-| Build with external Qwen draft-list support, such as the proposal in [#2177](https://github.com/jesdga95/basalt/pull/2177) | Generate a small `.bin` and pass it to the engine as `--draft-vocab FILE` | Usually under 1 MiB |
+| [Русский](docs/ru.md) | [qwen4-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-cyrillic.bin) | [flash-cyrillic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-cyrillic.bin) |
+| [العربية](docs/ar.md) | [qwen4-arabic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-arabic.bin) | [flash-arabic.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-arabic.bin) |
+| [Ελληνικά](docs/el.md) | [qwen4-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-greek.bin) | [flash-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-greek.bin) |
+| [עברית](docs/he.md) | [qwen4-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hebrew.bin) | [flash-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hebrew.bin) |
+| [हिन्दी](docs/hi.md) | [qwen4-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-devanagari.bin) | [flash-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-devanagari.bin) |
+| [ไทย](docs/th.md) | [qwen4-thai.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-thai.bin) | [flash-thai.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-thai.bin) |
+| [한국어](docs/ko.md) | [qwen4-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hangul.bin) | [flash-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hangul.bin) |
+| [日本語](docs/ja.md) | [qwen4-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-japanese.bin) | [flash-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-japanese.bin) |
+| [简体中文](docs/zh.md) | [qwen4-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-han.bin) | [flash-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-han.bin) |
 
-Check support for your **specific model**. Stock 0.8.0 lists a runtime flag for Inkling that does not enable Qwen overrides. Inkling text lists are incompatible with this binary format.
+## 2. Activate it
 
-## Quick start
-
-Use Python 3.12+ in a virtual environment. Clone the two repositories side by side. The Basalt checkout supplies `model_file.py` and `tokenizer.py`. No engine build is needed for these steps.
-
-```sh
-git clone https://github.com/jesdga95/basalt.git --branch v0.8.0 --depth 1
-git clone https://github.com/dronsv/basalt-draft-vocab.git
-cd basalt-draft-vocab
-python3 -m venv .venv
-. .venv/bin/activate
-python -m pip install -r requirements.txt
-export PYTHONPATH="$(cd ../basalt/tools && pwd)"
-python -m unittest -v
-python qwen_draft_vocab.py model.basalt cyr.bin --block Cyrillic
-```
-
-On Windows use PowerShell with `py -3.12 -m venv .venv`, `.\.venv\Scripts\Activate.ps1` and `$env:PYTHONPATH = (Resolve-Path ..\basalt\tools).Path`. Use a trusted checkout. Python imports code from this path.
-
-Replace `model.basalt` with your pack's path. Choose a new output name each time. For a stock 0.8.0 installation, generate the candidate directly from the original and load that copy:
+**Basalt 0.8.0** needs a separate model copy. Save [apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py) in the same folder and run **one** command there with Python 3.11+. No packages required.
 
 ```sh
-python qwen_draft_vocab.py model.basalt model-cyr.basalt --block Cyrillic --pack-copy
-basalt serve model-cyr.basalt --spec 8
+# Russian on Qwen4
+python3 apply_preset.py Qwen4-35B-A3B-NVFP4.basalt qwen4-cyrillic.bin
+
+# Russian on Flash
+python3 apply_preset.py qwen3.8-flash-next-iq3_s.basalt flash-cyrillic.bin
 ```
 
-The optional copy path uses Basalt's v3 writer, checks content hashes and unchanged section offsets for every other section, and verifies the new pack before linking it into place. It requires a single-file input and a filesystem supporting hard links. It refuses to overwrite a file. Keep the original and use it for rollback. Copying and re-reading a large pack can take several minutes.
+For another language, change the `.bin` filename. On Windows use `py -3.11` or a newer Python. Allow 33 GiB free for Qwen4 or 82 GiB for Flash. The helper checks the pack and preset, prints the script name and active base size, then prints the command to start your new model. Add `--check` for a quick header and preset check without copying.
 
-## How to choose tokens
+**Already have a build that supports binary Qwen overrides?** Skip the copy. Add `--draft-vocab qwen4-cyrillic.bin` or the matching filename to your usual launch command. Stock 0.8.0 only supports this flag for Inkling. Basalt does not automatically pick up files in the model directory.
 
-```sh
-# Multiple scripts, combined as a union
-python qwen_draft_vocab.py model.basalt mixed.bin --script Greek --script Arabic
+## 3. Check the result
 
-# Target a language or domain with examples of the answers you want
-python qwen_draft_vocab.py model.basalt fr.bin --sample french.txt --top 4096 --eval unseen-fr.txt
+Look for `draft head over` (Qwen4) or `draft head tiers` (Flash) in the startup log. Russian should show **58,720** or **58,963** base rows respectively. Use the original model without an override to switch back.
 
-# Combine a full block with up to 2,048 additional sample IDs
-python qwen_draft_vocab.py model.basalt combined.bin --block Cyrillic --sample code.txt --top 2048
-```
+[Run the benchmark](TESTING.md) · [Build a list for another pack or language](GUIDE.md) · [Basalt feature request #2920](https://github.com/jesdga95/basalt/issues/2920)
 
-- **Block** selects a Unicode range. `--block Cyrillic` reproduces the U+0400–U+04FF experiment. **Script** uses the Unicode Script property across blocks. Names come from the pinned Python `regex` library. For Japanese, consider Han, Hiragana and Katakana together.
-- **Samples** work well for shared scripts or specialist terms. Use representative assistant replies. Repeated files pool token counts, so balance the amount of text per language. Each line is tokenized separately. Equal frequencies favor the lower ID.
-- **Budget** with `--top` caps only extra sample IDs after block and script selection. Without it, every observed ID is eligible. Start small and compare several budgets. Full Latin or Han expansions can be expensive.
-- **Evaluation** with `--eval` measures what fraction of token occurrences in separate text belong to the static base before and after. Keep training and evaluation content disjoint. The tool rejects the same file in both roles. Coverage excludes dynamic context rows and does not predict speed or answer quality by itself.
-- **Privacy** matters. Use sanitized examples and keep corpora and derived ID lists private. IDs can be decoded back into vocabulary fragments. Only use trusted model files.
-
-## Why the first tier matters
-
-A speculative drafter proposes tokens and the target model verifies them. If a frequent output token is outside the shortlist, the drafter may miss it unless a dynamic context row supplies it. A larger shortlist can improve acceptance but increases the cost per draft step.
-
-Basalt's list contains little-endian signed 32-bit IDs. The first descending pair separates two ascending tiers. DFlash 2 uses the first tier as its fixed list. Flash-Next MTP can also score the second tier. Appending IDs at the end can leave DFlash 2 unchanged.
-
-The tool preserves the base, promotes selected IDs, removes duplicates from the second tier, and reserves 1,024 context rows. It never changes token IDs, target weights or n-gram embeddings. Regenerate for each pack even when vocabulary sizes match. Packs with newer or already customized lists may produce different counts.
-
-## Verify the change
-
-Inspect the engine log for `draft head over` or `draft head tiers`. Compare active base rows with the generator's summary. If they differ, check the selected pack, the container mount and the drafter. Keep exact verification enabled. Compare greedy output hashes before considering a rollout.
-
-See [benchmarks and limitations](BENCHMARKS.md) for measurements and a repeatable comparison protocol. The Python tool is MIT licensed. Basalt and individual models retain their own licenses.
+Independent MIT-licensed tools. The presets contain token IDs only. Model and Basalt licenses remain separate.

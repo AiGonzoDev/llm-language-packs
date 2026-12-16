@@ -1,0 +1,28 @@
+[← Basalt Draft Vocab](../README.md)
+
+# हिंदी में टेक्स्ट तैयार करें
+
+अपने मॉडल की फ़ाइल डाउनलोड करके मूल मॉडल के पास रखें। गति काम के अनुसार बदलती है।
+
+- Qwen4-35B-A3B NVFP4 — [qwen4-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-devanagari.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-devanagari.bin)
+
+Basalt 0.8.0 इस फ़ाइल को अपने आप लोड नहीं करता। स्क्रिप्ट उसी फ़ोल्डर में रखें और Python 3.11 या नए संस्करण से केवल अपने मॉडल का कमांड चलाएँ।
+
+[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+
+**Qwen4**
+
+```sh
+python3 apply_preset.py Qwen4-35B-A3B-NVFP4.basalt qwen4-devanagari.bin
+```
+
+**Flash**
+
+```sh
+python3 apply_preset.py qwen3.8-flash-next-iq3_s.basalt flash-devanagari.bin
+```
+
+स्क्रिप्ट एक कॉपी बनाएगी और उसे चलाने का कमांड दिखाएगी। Qwen4 के लिए 33 GiB या Flash के लिए 82 GiB खाली रखें। वापस जाने के लिए मूल मॉडल चलाएँ।
+
+[गति की जाँच](../TESTING.md) · [hi](../suite.json) · [Qwen4 / Flash](../BENCHMARKS.md)

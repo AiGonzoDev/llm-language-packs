@@ -1,0 +1,28 @@
+[← Basalt Draft Vocab](../README.md)
+
+# Παραγωγή κειμένου στα ελληνικά
+
+Κατεβάστε το αρχείο για το μοντέλο σας και αποθηκεύστε το δίπλα στο πρωτότυπο. Η ταχύτητα εξαρτάται από την εργασία.
+
+- Qwen4-35B-A3B NVFP4 — [qwen4-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-greek.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-greek.bin)
+
+Το Basalt 0.8.0 δεν φορτώνει το αρχείο αυτόματα. Αποθηκεύστε το πρόγραμμα στον ίδιο φάκελο και εκτελέστε μόνο την εντολή του μοντέλου σας με Python 3.11 ή νεότερη.
+
+[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+
+**Qwen4**
+
+```sh
+python3 apply_preset.py Qwen4-35B-A3B-NVFP4.basalt qwen4-greek.bin
+```
+
+**Flash**
+
+```sh
+python3 apply_preset.py qwen3.8-flash-next-iq3_s.basalt flash-greek.bin
+```
+
+Το πρόγραμμα δημιουργεί αντίγραφο και εμφανίζει την εντολή εκκίνησης. Χρειάζεστε 33 GiB για Qwen4 ή 82 GiB για Flash. Για επαναφορά ανοίξτε το αρχικό μοντέλο.
+
+[Μέτρηση ταχύτητας](../TESTING.md) · [el](../suite.json) · [Qwen4 / Flash](../BENCHMARKS.md)
