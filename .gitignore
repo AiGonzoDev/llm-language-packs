@@ -1,0 +1,10 @@
+__pycache__/
+*.basalt
+*.bin
+*.jsonl
+*.txt
+!requirements.txt
+.venv/
+.env
+*.log
+samples/
