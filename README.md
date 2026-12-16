@@ -1,8 +1,10 @@
-# Faster generation in your language with Basalt
+# Basalt Language Performance Packs
 
 **Up to 44% faster decoding** in our nine-language test. Hindi on Flash-Next went from **76 to 110 tokens/s**. Russian gained **34% on Flash** and **13% on Qwen4**. All 72 preset replies matched both baseline runs.
 
 Pick a small file that puts more of your language’s tokens on the drafter’s shortlist. The target model still checks its predictions.
+
+Already using Strata? [Compare the actual token lists](STRATA.md) · [See the roadmap](ROADMAP.md)
 
 The table shows decode gains across four short tasks on one RTX 5090 at 425 W. Flash used fixed expert placement. Its Korean, Japanese and Chinese results were close to flat. [Results by task and end-to-end speed](BENCHMARKS.md) · [Test your setup](TESTING.md)
 
