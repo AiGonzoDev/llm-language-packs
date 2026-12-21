@@ -2,12 +2,20 @@
 
 ## Vocab helps generate text faster
 
-A model writes text in small pieces called **tokens**. A token can be a word, part of a word or a symbol. In speculative decoding, a smaller draft model proposes several tokens at once. The main model checks them together.
+A model writes text in small pieces called **tokens**. A token can be a word, part of a word or a symbol. In speculative decoding, a **predictor** proposes a continuation and the main model checks several tokens in one step.
 
-The draft model uses a shortlist called **draft vocab**. Its size and contents both affect speed.
+| Predictor | Example model | Engine |
+| --- | --- | --- |
+| [MTP](https://github.com/jesdga95/basalt/blob/65d4735031df982ef7f6528e328395ae94562a74/docs/models/qwen38-flash-next.md) | Qwen3.8 Flash-Next | Basalt |
+| [DSpark](https://github.com/jesdga95/basalt/blob/65d4735031df982ef7f6528e328395ae94562a74/docs/models/deepseek41.md) | DeepSeek V4.1 Flash 1214 | Basalt, [libosmos](https://huggingface.co/firelzrd/DeepSeek-V4.1-Flash-1214-DSpark-MRE-osmos) |
+| [DFlash 2](https://github.com/jesdga95/basalt/blob/65d4735031df982ef7f6528e328395ae94562a74/docs/models/qwen4-35b-a3b.md) | Qwen4-35B-A3B | Basalt, [Strata](https://github.com/Niko1221/Strata/blob/7c98495a367b22cd968bb46f0a474058dbaf377b/docs/QWEN4_35B.md) |
 
-- **Too large** and the draft model spends more computation scoring candidates at each step.
-- **Missing common tokens** and the draft model misses more often. If a frequent Russian word fragment is missing from the available candidates, the draft model cannot propose it. The main model has to correct the guess, and fewer tokens are accepted per step.
+We optimize a shortlist of candidate tokens called the **draft vocab** for compatible Qwen configurations. DSpark is an example of a predictor. The Qwen lists here do not work with DeepSeek.
+
+Both the size and contents of the shortlist affect speed.
+
+- **Too large** and the predictor spends more computation scoring candidates at each step.
+- **Missing common tokens** and the predictor misses more often. If a frequent Russian word fragment is missing from the available candidates, the predictor cannot propose it. The main model has to correct the guess, and fewer tokens are accepted per step.
 
 We tune the shortlist for the language and workload to keep proposals cheap and get more of them accepted. The main model keeps its full vocabulary.
 
