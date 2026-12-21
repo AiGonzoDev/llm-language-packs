@@ -1,13 +1,23 @@
 # LLM Language Packs
 
-Want faster replies in your language? Start with **vocab**. Want the model to stay in that language? Try **bias**. You can use either one on its own.
+## Vocab helps generate text faster
 
-Imagine asking a model to write in Russian and keep the function name `reset` in English.
+A model writes text in small pieces called **tokens**. A token can be a word, part of a word or a symbol. In speculative decoding, a smaller draft model proposes several tokens at once. The main model checks them together.
 
-- **Vocab helps with speed.** A small draft model suggests what comes next. A Russian shortlist gives it more useful pieces of Russian words to choose from. When the main model accepts more suggestions at once, it can finish sooner. The main model still checks each suggestion.
-- **Bias helps with word choice.** It gently lowers the odds of selected tokens from other languages when the main model chooses its next word or word fragment. The coding profile leaves many technical terms such as `reset` alone. The model can still translate a name or change a detail, so check exact strings.
+The draft model uses a shortlist called **draft vocab**. Its size and contents both affect speed.
 
-These are independent tools for local models. Speed depends on the model, draft decoder and workload. Bias can change the answer and is optional.
+- **Too large** and the draft model spends more computation scoring candidates at each step.
+- **Missing common tokens** and the draft model misses more often. If a frequent Russian word fragment is missing from the available candidates, the draft model cannot propose it. The main model has to correct the guess, and fewer tokens are accepted per step.
+
+We tune the shortlist for the language and workload to keep proposals cheap and get more of them accepted. The main model keeps its full vocabulary.
+
+## Bias helps keep the answer in your language
+
+A model trained heavily on Chinese and English may sometimes switch to those languages in a Russian answer. **Logit bias** changes the odds of selected tokens just before the main model picks the next one.
+
+For example, the Russian profile leaves Russian tokens unchanged, lowers the scores of Chinese characters more strongly and applies a smaller penalty to English word pieces. Russian tokens become relatively more likely. This can reduce unwanted language switches, though it cannot guarantee a better translation.
+
+For code, English words are often essential. Penalizing a keyword like `return` or a function name like `reset` can spoil a program. The **coding profile (C)** exempts many technical English tokens. Use **general (D)** for ordinary writing. Use vocab alone if you want to keep the original sampling probabilities.
 
 [Download Qwen3.8 Flash packs](https://github.com/AiGonzoDev/llm-language-packs/releases/download/v0.2.0/qwen38-flash-bias.zip) · [Build from a Basalt pack](GUIDE.md) · [Bias profiles](BIAS.md) · [128K results](BIAS-BENCH.md) · [Strata](STRATA.md)
 
