@@ -1,6 +1,13 @@
 # LLM Language Packs
 
-Independent tools for multilingual local inference. Build a **draft vocabulary** to change which tokens a speculative decoder proposes, or use **logit bias** to influence the language of the target model's output. Either can be used on its own.
+Want faster replies in your language? Start with **vocab**. Want the model to stay in that language? Try **bias**. You can use either one on its own.
+
+Imagine asking a model to write in Russian and keep the function name `reset` in English.
+
+- **Vocab helps with speed.** A small draft model suggests what comes next. A Russian shortlist gives it more useful pieces of Russian words to choose from. When the main model accepts more suggestions at once, it can finish sooner. The main model still checks each suggestion.
+- **Bias helps with word choice.** It gently lowers the odds of selected tokens from other languages when the main model chooses its next word or word fragment. The coding profile leaves many technical terms such as `reset` alone. The model can still translate a name or change a detail, so check exact strings.
+
+These are independent tools for local models. Speed depends on the model, draft decoder and workload. Bias can change the answer and is optional.
 
 [Download Qwen3.8 Flash packs](https://github.com/AiGonzoDev/llm-language-packs/releases/download/v0.2.0/qwen38-flash-bias.zip) · [Build from a Basalt pack](GUIDE.md) · [Bias profiles](BIAS.md) · [128K results](BIAS-BENCH.md) · [Strata](STRATA.md)
 
