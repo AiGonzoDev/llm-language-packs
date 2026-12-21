@@ -79,25 +79,34 @@ Click your language for instructions. Save the `.bin` beside your **original** m
 
 ## 2. Activate it
 
-**Qwen4 builds with [#2177](https://github.com/jesdga95/basalt/pull/2177)** can load a file directly. Add `--draft-vocab qwen4-ru-en-code.bin` to your DFlash-2 command. Check for 69,737 base rows. Remove the flag and restart to revert.
-
-**Basalt 0.8.0** needs a separate model copy. Save [apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py) in the same folder and run **one** command there with Python 3.11+. No packages required.
+**[Basalt 0.10.0](https://github.com/jesdga95/basalt/releases/tag/v0.10.0) and Qwen4** support `--draft-vocab FILE` directly. Keep your original model. Add one of these options to your existing DFlash 2 command.
 
 ```sh
-# Russian on Qwen4
-python3 apply_preset.py Qwen4-35B-A3B-NVFP4.basalt qwen4-cyrillic.bin
+# Russian
+--draft-vocab qwen4-cyrillic.bin
 
-# Russian on Flash
+# Russian, English and code
+--draft-vocab qwen4-ru-en-code.bin
+```
+
+Choose the Qwen4 file for your language from the table above. Basalt reads the file at startup. Remove the option and restart to restore the stock vocabulary. [Qwen4 format and supported heads](https://github.com/jesdga95/basalt/blob/v0.10.0/docs/models/qwen4-35b-a3b.md#L155-L164).
+
+<details>
+<summary>Flash-Next and older builds without a compatible override</summary>
+
+Check support for your specific model first. If it lacks a draft vocabulary override, save [apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py) beside the matching preset. Python 3.11+ is sufficient. This fallback writes a separate copy. Allow 82 GiB for Flash or 33 GiB for legacy Qwen4.
+
+```sh
 python3 apply_preset.py qwen3.8-flash-next-iq3_s.basalt flash-cyrillic.bin
 ```
 
-For another language, change the `.bin` filename. On Windows use `py -3.11` or a newer Python. Allow 33 GiB free for Qwen4 or 82 GiB for Flash. The helper checks the pack and preset, prints the script name and active base size, then prints the command to start your new model. Add `--check` for a quick header and preset check without copying.
+Add `--check` to validate the pack and preset before copying. Start the original model to revert.
 
-Stock 0.8.0 only supports the override flag for Inkling. Basalt does not automatically pick up files in the model directory.
+</details>
 
 ## 3. Check the result
 
-Look for `draft head over` (Qwen4) or `draft head tiers` (Flash) in the startup log. Russian should show **58,720** or **58,963** base rows respectively. Use the original model without an override to switch back.
+Look for `draft head over` (Qwen4) or `draft head tiers` (Flash) in the startup log. Russian should show **58,720** (69,737 for RU/EN/code) or **58,963** base rows respectively. Use the original model without an override to switch back.
 
 [Run the benchmark](TESTING.md) · [Build a list for another pack or language](GUIDE.md) · [Basalt feature request #2920](https://github.com/jesdga95/basalt/issues/2920)
 
