@@ -1,17 +1,17 @@
-[← Basalt Draft Vocab](../README.md)
+[← LLM Language Packs](../README.md)
 
 # Παραγωγή κειμένου στα ελληνικά
 
 Κατεβάστε το αρχείο για το μοντέλο σας και αποθηκεύστε το δίπλα στο πρωτότυπο. Η ταχύτητα εξαρτάται από την εργασία.
 
-- Qwen4-35B-A3B NVFP4 — [qwen4-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-greek.bin)
-- Qwen3.8 Flash-Next IQ3_S — [flash-greek.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-greek.bin)
+- Qwen4-35B-A3B NVFP4 — [qwen4-greek.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/qwen4-greek.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-greek.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/flash-greek.bin)
 
 Το Basalt 0.8.0 δεν φορτώνει το αρχείο αυτόματα. Αποθηκεύστε το πρόγραμμα στον ίδιο φάκελο και εκτελέστε μόνο την εντολή του μοντέλου σας με Python 3.11 ή νεότερη.
 
 [Qwen4 **+16.7%** · Flash **+32.4%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
 
-[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+[apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py)
 
 **Qwen4**
 

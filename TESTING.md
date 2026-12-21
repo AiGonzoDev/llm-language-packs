@@ -2,7 +2,7 @@
 
 [Back to downloads](README.md) · [Measured results](BENCHMARKS.md)
 
-Download the [repository ZIP](https://github.com/dronsv/basalt-draft-vocab/archive/refs/heads/main.zip) and open a terminal in the extracted folder. The test scripts use Python 3.11+ with no dependencies. They send synthetic prompts to your local Basalt API and save timing, token counts and SHA-256 hashes. They do not save answers.
+Download the [repository ZIP](https://github.com/AiGonzoDev/llm-language-packs/archive/refs/heads/main.zip) and open a terminal in the extracted folder. The test scripts use Python 3.11+ with no dependencies. They send synthetic prompts to your local Basalt API and save timing, token counts and SHA-256 hashes. They do not save answers.
 
 ## Two runs and a comparison
 

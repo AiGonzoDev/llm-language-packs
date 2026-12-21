@@ -1,17 +1,17 @@
-[← Basalt Draft Vocab](../README.md)
+[← LLM Language Packs](../README.md)
 
 # 中文文本生成
 
 下载与你的模型匹配的文件，放在原始模型所在的文件夹中。速度因任务而异。
 
-- Qwen4-35B-A3B NVFP4 — [qwen4-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-han.bin)
-- Qwen3.8 Flash-Next IQ3_S — [flash-han.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-han.bin)
+- Qwen4-35B-A3B NVFP4 — [qwen4-han.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/qwen4-han.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-han.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/flash-han.bin)
 
 Basalt 0.8.0 不会自动加载该文件。将脚本保存到同一文件夹，使用 Python 3.11 或更高版本，只运行与你的模型对应的命令。
 
 [Qwen4 **+21.9%** · Flash **+1.6%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
 
-[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+[apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py)
 
 **Qwen4**
 

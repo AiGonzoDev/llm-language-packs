@@ -15,6 +15,18 @@ HERE = Path(__file__).resolve().parent
 
 
 class Presets(unittest.TestCase):
+    def test_mixed(self):
+        def read(name):
+            raw = (HERE / "presets" / name).read_bytes()
+            cut = tool.PRESETS[name][1] * 4
+            ids = [v for v, in struct.iter_unpack("<i", raw)]
+            return set(ids[:cut//4]), set(ids[cut//4:]), hashlib.sha256(raw[:cut]).hexdigest()
+        base, tail, _ = read("qwen4-cyrillic.bin")
+        mixed, remaining, digest = read("qwen4-ru-en-code.bin")
+        self.assertEqual(digest, "054b152c7b359525ce70b65cefc50a9fca1af9a018d5fe895fc7612f01add9b5")
+        self.assertTrue(base <= mixed)
+        self.assertEqual(remaining, tail - mixed)
+
     def test_inventory(self):
         names = {p.name for p in (HERE / "presets").glob("*.bin")}
         self.assertEqual(names, set(tool.PRESETS))
@@ -24,6 +36,8 @@ class Presets(unittest.TestCase):
             ids = [v for v, in struct.iter_unpack("<i", data)]
             self.assertEqual(len(set(ids)), len(ids))
             self.assertGreaterEqual(min(ids), 0)
+            self.assertLess(max(ids), 248320)
+            self.assertLessEqual(len(ids), 247296)
             self.assertEqual([i for i in range(1, len(ids)) if ids[i] < ids[i-1]], [rows])
 
     def test_copy_and_reject(self):

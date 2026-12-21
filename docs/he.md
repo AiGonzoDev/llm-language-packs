@@ -1,17 +1,17 @@
-[← Basalt Draft Vocab](../README.md)
+[← LLM Language Packs](../README.md)
 
 # יצירת טקסט בעברית
 
 הורידו את הקובץ המתאים למודל ושמרו אותו ליד המודל המקורי. המהירות משתנה לפי המשימה.
 
-- Qwen4-35B-A3B NVFP4 — [qwen4-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hebrew.bin)
-- Qwen3.8 Flash-Next IQ3_S — [flash-hebrew.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hebrew.bin)
+- Qwen4-35B-A3B NVFP4 — [qwen4-hebrew.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/qwen4-hebrew.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-hebrew.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/flash-hebrew.bin)
 
 גרסה 0.8.0 של Basalt אינה טוענת את הקובץ אוטומטית. שמרו את הסקריפט באותה תיקייה והריצו רק את הפקודה המתאימה למודל עם Python 3.11 ומעלה.
 
 [Qwen4 **+13.4%** · Flash **+29.2%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
 
-[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+[apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py)
 
 **Qwen4**
 

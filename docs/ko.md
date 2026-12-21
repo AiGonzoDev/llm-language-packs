@@ -1,17 +1,17 @@
-[← Basalt Draft Vocab](../README.md)
+[← LLM Language Packs](../README.md)
 
 # 한국어 텍스트 생성
 
 사용하는 모델에 맞는 파일을 내려받아 원본 모델과 같은 폴더에 저장하세요. 속도는 작업에 따라 달라집니다.
 
-- Qwen4-35B-A3B NVFP4 — [qwen4-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-hangul.bin)
-- Qwen3.8 Flash-Next IQ3_S — [flash-hangul.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-hangul.bin)
+- Qwen4-35B-A3B NVFP4 — [qwen4-hangul.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/qwen4-hangul.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-hangul.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/flash-hangul.bin)
 
 Basalt 0.8.0은 파일을 자동으로 불러오지 않습니다. 스크립트를 같은 폴더에 저장한 뒤 Python 3.11 이상에서 해당 모델의 명령만 실행하세요.
 
 [Qwen4 **+10.7%** · Flash **+0.2%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
 
-[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+[apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py)
 
 **Qwen4**
 

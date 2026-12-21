@@ -1,17 +1,17 @@
-[← Basalt Draft Vocab](../README.md)
+[← LLM Language Packs](../README.md)
 
 # हिंदी में टेक्स्ट तैयार करें
 
 अपने मॉडल की फ़ाइल डाउनलोड करके मूल मॉडल के पास रखें। गति काम के अनुसार बदलती है।
 
-- Qwen4-35B-A3B NVFP4 — [qwen4-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-devanagari.bin)
-- Qwen3.8 Flash-Next IQ3_S — [flash-devanagari.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-devanagari.bin)
+- Qwen4-35B-A3B NVFP4 — [qwen4-devanagari.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/qwen4-devanagari.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-devanagari.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/flash-devanagari.bin)
 
 Basalt 0.8.0 इस फ़ाइल को अपने आप लोड नहीं करता। स्क्रिप्ट उसी फ़ोल्डर में रखें और Python 3.11 या नए संस्करण से केवल अपने मॉडल का कमांड चलाएँ।
 
 [Qwen4 **+25.9%** · Flash **+44.0%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
 
-[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+[apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py)
 
 **Qwen4**
 

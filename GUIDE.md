@@ -1,5 +1,7 @@
 # Build your own draft vocabulary
 
+[Generate vocab and logit bias for 11 languages](BIAS.md) (general D or coding C)
+
 [Ready-made presets](README.md) · [Test your setup](TESTING.md)
 
 Build a multilingual draft list offline on the CPU using Basalt’s own tokenizer and model reader. Use this method for a different pack revision, multiple writing systems or a custom domain.
@@ -9,7 +11,7 @@ Build a multilingual draft list offline on the CPU using Basalt’s own tokenize
 | Your engine | Output | Disk requirement |
 | --- | --- | --- |
 | Stock Basalt 0.8.0 with Qwen | Use `--pack-copy` to create a separate single-file pack | Space for a second model and filesystem overhead |
-| Build with external Qwen draft-list support, such as the proposal in [#2177](https://github.com/jesdga95/basalt/pull/2177) | Generate a small `.bin` and pass it to the engine as `--draft-vocab FILE` | Usually under 1 MiB |
+| Build with external Qwen draft-list support, including [#2177](https://github.com/jesdga95/basalt/pull/2177) | Generate a small `.bin` and pass it to the engine as `--draft-vocab FILE` | Usually under 1 MiB |
 
 Check support for your **specific model**. Stock 0.8.0 lists a runtime flag for Inkling that does not enable Qwen overrides. Inkling text lists are incompatible with this binary format.
 
@@ -19,8 +21,8 @@ Use Python 3.12+ in a virtual environment. Clone the two repositories side by si
 
 ```sh
 git clone https://github.com/jesdga95/basalt.git --branch v0.8.0 --depth 1
-git clone https://github.com/dronsv/basalt-draft-vocab.git
-cd basalt-draft-vocab
+git clone https://github.com/AiGonzoDev/llm-language-packs.git
+cd llm-language-packs
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt

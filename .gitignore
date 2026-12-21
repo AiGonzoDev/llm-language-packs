@@ -1,6 +1,7 @@
 __pycache__/
 *.basalt
 *.bin
+!presets/qwen4-ru-en-code.bin
 *.jsonl
 *.txt
 !requirements.txt

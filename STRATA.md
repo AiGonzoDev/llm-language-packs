@@ -2,6 +2,10 @@
 
 Both projects use lists of token IDs to guide speculative decoding. [Strata already ships language presets and locale selection](https://github.com/Niko1221/Strata/blob/4f07a6b1821ddb9f367ed113d68341d7761b1ceb/terminal/strata_control/drafting.py). If you run Strata, start with its bundled presets. For Basalt, use the [download for your exact model](README.md).
 
+## Strata files in Basalt
+
+A standalone check using the Qwen4 validation and tier split from [Basalt #2177](https://github.com/jesdga95/basalt/pull/2177) accepted [Strata v0.2.34 Cyrillic](https://github.com/Niko1221/Strata/blob/v0.2.34/terminal/data/draft_vocab_cyrillic.bin). Its first tier matches Strata English. For DFlash-2, compare the raw file against a globally sorted copy to isolate the tier boundary. The Latin file has four descents and fails this Basalt check. These are file checks only. GPU performance remains unmeasured.
+
 ## What actually differs?
 
 We compared the raw files as little-endian 32-bit integers. For each file we counted the IDs before its first descending pair and the IDs in the entire file. This describes the file layout. Each engine controls how it uses those IDs.

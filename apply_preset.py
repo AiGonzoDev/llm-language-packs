@@ -16,6 +16,7 @@ PACKS = {
         ("flash", "d1da7a31204ed3fcc06e7b8f9133bad7fc9b24369053e4484b8392f2be467839"),
 }
 PRESETS = {
+    "qwen4-ru-en-code.bin": ("dd38edb3dc0d65feb61509e1754b40bf123ec576d1445352399e81d9966dca39", 69737),
     "flash-arabic.bin": ("9d40235edca2210fee180c17438b7bf3ce2be37ef6b727edea70cfdab6f8a8c3", 49278),
     "flash-cyrillic.bin": ("7c20194638746593f9048e4699f664c169690ba5eb93ba887365132b7ee02058", 58963),
     "flash-devanagari.bin": ("6bb24ebdc5593cd1eae6a9fa89a5a26a560d97d6be348d89bdc16847736e25c5", 41479),

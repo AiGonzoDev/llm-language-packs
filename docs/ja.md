@@ -1,17 +1,17 @@
-[← Basalt Draft Vocab](../README.md)
+[← LLM Language Packs](../README.md)
 
 # 日本語の文章生成
 
 お使いのモデルに合うファイルをダウンロードし、元のモデルと同じフォルダーに保存します。速度はタスクによって変わります。
 
-- Qwen4-35B-A3B NVFP4 — [qwen4-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/qwen4-japanese.bin)
-- Qwen3.8 Flash-Next IQ3_S — [flash-japanese.bin](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/presets/flash-japanese.bin)
+- Qwen4-35B-A3B NVFP4 — [qwen4-japanese.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/qwen4-japanese.bin)
+- Qwen3.8 Flash-Next IQ3_S — [flash-japanese.bin](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/presets/flash-japanese.bin)
 
 Basalt 0.8.0 はこのファイルを自動では読み込みません。スクリプトを同じ場所に保存し、Python 3.11 以降で該当するモデルのコマンドだけを実行してください。
 
 [Qwen4 **+14.2%** · Flash **+1.0%** · RTX 5090 · 425 W · 4 × 192](../BENCHMARKS.md)
 
-[apply_preset.py](https://raw.githubusercontent.com/dronsv/basalt-draft-vocab/main/apply_preset.py)
+[apply_preset.py](https://raw.githubusercontent.com/AiGonzoDev/llm-language-packs/main/apply_preset.py)
 
 **Qwen4**
 
